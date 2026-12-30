@@ -2,7 +2,9 @@
 setlocal
 
 :: --- Configuration ---
-set NDK_PATH=C:\Users\PC\AppData\Local\Android\Sdk\ndk\29.0.14206865
+:: NDK_PATH and CMAKE_EXE can be set in the environment to override these defaults.
+if not defined NDK_PATH set "NDK_PATH=%LOCALAPPDATA%\Android\Sdk\ndk\29.0.14206865"
+if not defined CMAKE_EXE set "CMAKE_EXE=C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
 set ABI=arm64-v8a
 set MIN_SDK=24
 set BUILD_TYPE=RelWithDebInfo
@@ -32,7 +34,7 @@ mkdir "%BUILD_DIR%"
 cd /d "%BUILD_DIR%"
 
 :: Run CMake with Make from NDK
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -G "Unix Makefiles" ^
+"%CMAKE_EXE%" -G "Unix Makefiles" ^
     -DCMAKE_MAKE_PROGRAM="%MAKE_EXE%" ^
     -DCMAKE_TOOLCHAIN_FILE="%TOOLCHAIN%" ^
     -DANDROID_ABI=%ABI% ^
@@ -48,7 +50,7 @@ if %errorlevel% neq 0 (
 )
 
 :: Build
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" --build . --config %BUILD_TYPE%
+"%CMAKE_EXE%" --build . --config %BUILD_TYPE%
 if %errorlevel% neq 0 (
     echo Build failed!
     exit /b %errorlevel%
