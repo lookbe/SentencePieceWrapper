@@ -9,7 +9,9 @@ setlocal
 set SCRIPT_DIR=%~dp0
 if "%SCRIPT_DIR:~-1%"=="\" set SCRIPT_DIR=%SCRIPT_DIR:~0,-1%
 set BUILD_DIR=%SCRIPT_DIR%\build_win
-set CMAKE="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+:: CMAKE_EXE can be set in the environment to override this default.
+if not defined CMAKE_EXE set "CMAKE_EXE=C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+set CMAKE="%CMAKE_EXE%"
 set CONFIGS=Debug RelWithDebInfo
 if not "%~1"=="" set CONFIGS=%~1
 
